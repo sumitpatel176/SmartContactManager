@@ -6,7 +6,22 @@
 </head>
 <body>
 	<section>
-	<h3>Welcome to about Section </h3>
+	<div class="container">
+		<div class="card">
+			<div class="card-body my-5">
+				<div class="container text-center">
+				  
+				<img src="" style = "height: 200px; width: 200px; " th:src = "@{/img/contactlogodash.jpg}" class = "my_profile_picture" alt="profile photo" />
+				  
+				</div>
+				<h1 class="text-center mt-3 text-secondary font-italic font-weight-light">
+				Starting Adding your contact on cloud....
+				</h1>
+				
+				<a th:href="@{/user/addcontact}" class = "btn btn-primary mt-4 btn-block text-uppercase">Add New Contact</a>
+			</div>
+		</div>
+	</div>
 	</section>
 </body>
 </html>

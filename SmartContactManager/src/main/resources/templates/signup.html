@@ -26,7 +26,7 @@
 			</div>
 				<h1 class = "text-center">Register Here !!</h1>
 				
-				<form novalidate action="" th:action = "@{/do_register}"  method = "post" th:object = "${user}">
+				<form novalidate action="" th:action = "@{/do_register}"  enctype = "multipart/form-data" method = "post" th:object = "${user}">
 				
 				<!-- name field -->
 				<div class="form-group">
@@ -64,6 +64,11 @@
    					 <textarea th:value = "${user.about}" rows ="6" name = "about" placeholder = "Enter Something Yourself" class = "form-control"></textarea>
   				   </div>
   				   
+  				    <!-- Contact Image -->
+   				<div class="custom-file">
+   				<input type="file" name ="profileImage" />
+   				</div>
+  				   
   				   <!--terms and condition agreement -->
   				   <div class="form-group form-check">
   				  		<input type = "checkbox" class = "form-check-input" name = "agreement" id = "agreement_field" />
@@ -74,6 +79,7 @@
   				    <button type = "reset"  class = "btn btn-warning  "> Reset </button>
   				   </div>
   				  
+   				
 				</form>
 			</div>
 		</div>

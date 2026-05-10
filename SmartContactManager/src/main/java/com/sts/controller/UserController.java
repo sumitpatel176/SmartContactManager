@@ -30,6 +30,7 @@ import com.sts.entity.User;
 import com.sts.helper.Message;
 import com.sts.repository.ContactRepository;
 import com.sts.repository.MyRepository;
+import com.sts.sevice.ContactService;
 
 import jakarta.servlet.http.HttpSession;
 
@@ -43,6 +44,9 @@ public class UserController {
 	
 	@Autowired
 	private ContactRepository cr;
+	
+	@Autowired
+	private ContactService cs;
 	
 	@ModelAttribute
 	public void commonData(Model model , Principal principal) {
@@ -81,31 +85,10 @@ public class UserController {
 	public String processContact(@ModelAttribute Contact contact , @RequestParam("profileImage") MultipartFile file, Principal principal, HttpSession session ) {
 		
 		try {
+			Contact contact1 = cs.addContact(contact, file, principal);
 			
-			
-			
-			if(file.isEmpty()) {
-				System.out.println("file did not upload");
-				contact.setImage("contact.png");
-			}else {
-				contact.setImage(file.getOriginalFilename());
-				File saveFile = new ClassPathResource("static/img").getFile();
-				Path path = Paths.get(saveFile.getAbsolutePath()+File.separator+file.getOriginalFilename());
-				Files.copy(file.getInputStream(),path, StandardCopyOption.REPLACE_EXISTING);
-				
-				System.out.println("Image is uploaded");
-			}
-			String name = principal.getName();
-			User user = mr.getUserByUserName(name);
-			contact.setUser(user);
-			user.getContacts().add(contact);
-			mr.save(user);
-			System.out.println("success");
-			session.setAttribute("message",new Message("Your contact is added !! Add more..","success"));
-			
-			System.out.println("CONTact "+contact);
+				session.setAttribute("message",new Message("Your contact is added !! Add more..","success"));	
 		}catch(Exception e) {
-			System.out.println("error"+e.getMessage());
 			session.setAttribute("message",new Message("Something went wrong !! Try again..","danger"));
 			e.printStackTrace();
 		}
@@ -133,8 +116,7 @@ public class UserController {
 	public String showContactDetail(@PathVariable("Id") int Id , Model model , Principal principal) {
 		System.out.println("CID="+Id);
 		model.addAttribute("title", "Contact's Detail- Smart Contact Manger");
-		Optional<Contact> contactOptional = cr.findById(Id);
-		 Contact contact =  contactOptional.get();
+		Contact contact = cs.contactById(Id);
 		String userName =  principal.getName();
 		 User user = mr.getUserByUserName(userName);
 		 if(user.getId() == contact.getUser().getId()) {
@@ -149,76 +131,48 @@ public class UserController {
 	@GetMapping("/delete/{Id}")
 		public String deleteContact(@PathVariable("Id") int id, Model model , HttpSession session,Principal principal) {
 			
-		Optional<Contact>contactOptional = cr.findById(id);
-		Contact contact = contactOptional.get();
-		String userName =  principal.getName();
-		 User user = mr.getUserByUserName(userName);
-		 //contact.setUser(null);
-		 if(user.getId() == contact.getUser().getId()) {
-			 
-			 String imageName = contact.getImage();
-			 
-			 try {
-				File deleteFile = new ClassPathResource("static/img").getFile();
-				File file = new File(deleteFile ,imageName);
-				if(file.exists()) {
-					file.delete();
-				}
-			} catch (IOException e) {
-				e.printStackTrace();
-			}
-			 
-			 cr.delete(contact);
+		try {
+			 cs.deleteContact(id, principal);
 			 session.setAttribute("message", new Message("contact deleted succefully...", "success"));
-		 }
+		}catch (Exception e){
+			e.printStackTrace();
+		}
+		   
 		  
 		  return "redirect:/user/viewcontacts/0";
 		}
 	
 	@PostMapping("/updatecontact/{Id}")
 	public String openUpdate(@PathVariable("Id") int id , Model model){
-			
+		System.out.println("cs = "+  cs);
 		model.addAttribute("title", "Update Contact");
-		Optional<Contact>contactOptional = cr.findById(id);
-		Contact contact = contactOptional.get();
+		Contact contact = this.cs.contactById(id);
 		model.addAttribute("contact", contact);
-		
 		return "normal/update_contact";
 }
 	
 	@PostMapping("/process-update")
 	public String processUpdate(@ModelAttribute Contact contact ,  @RequestParam("profileImage") MultipartFile file, Principal principal, HttpSession session) {
 		
-		Optional<Contact>contactOptional = cr.findById(contact.getId());
-		Contact oldContact = contactOptional.get();
-		
 		try {
-			if(!file.isEmpty()) {
-				
-				File deleteFile = new ClassPathResource("static/img/").getFile();
-				File file1 = new File(deleteFile ,oldContact.getImage());
-				file1.delete();
-				
-				contact.setImage(file.getOriginalFilename());
-				File saveFile = new ClassPathResource("static/img").getFile();
-				Path path = Paths.get(saveFile.getAbsolutePath()+File.separator+file.getOriginalFilename());
-				Files.copy(file.getInputStream(),path, StandardCopyOption.REPLACE_EXISTING);
-				
-			}else {
-				contact.setImage(oldContact.getImage());
-			}
-			
-			String userName = principal.getName();
-			User user = mr.getUserByUserName(userName);
-			contact.setUser(user);
-			cr.save(contact);
-			
+			cs.updateContact(contact, file, principal);
 			session.setAttribute("message", new Message("Your Contact is updated..." , "success"));
-			
-		}catch(Exception e) {
+		} catch (IOException e) {
 			e.printStackTrace();
 		}
+		
 		return "redirect:/user/contact/"+contact.getId();
+	}
+	
+	@GetMapping("/viewprofile")
+	public String viewProfile(Principal principal, Model model) {
+		
+		String name = principal.getName();
+		User user = mr.getUserByUserName(name);
+		
+		model.addAttribute("user", user);
+		
+		return "normal/view-profile";
 	}
 }
 
