@@ -1,11 +1,12 @@
 package com.sts.helper;
 
+import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.context.request.RequestContextHolder;
 import org.springframework.web.context.request.ServletRequestAttributes;
 
 import jakarta.servlet.http.HttpSession;
-@Controller
+@Component
 public class SessionHelper {
 public void removeMessageFromSession() {
 	try {

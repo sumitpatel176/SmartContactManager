@@ -7,6 +7,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.multipart.MultipartFile;
 
 import com.sts.entity.Contact;
+import com.sts.entity.User;
 
 public interface ContactService {
 

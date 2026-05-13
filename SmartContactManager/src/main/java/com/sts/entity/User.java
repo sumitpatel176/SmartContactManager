@@ -26,12 +26,15 @@ public class User {
 	@Size(min =2, max = 20,message = "min 2 and max 20 characters are allowed !!")
 	private String name;
 	@Column(unique = true)
+	@NotBlank(message = "Email field is required !!")
 	private String email;
+	@NotBlank(message = "Password field is required !!")
 	private String password;
 	private String role;
 	private boolean enabled;
 	private String imageUrl;
-	@Column(length = 500)
+	@Column(length = 500) 
+	@NotBlank(message = "field is required !!")
 	private String about;
 	
 	@OneToMany(cascade = CascadeType.ALL, fetch = FetchType.LAZY, mappedBy = "user")

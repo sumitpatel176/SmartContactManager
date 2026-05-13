@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en" xmlns:th = "http://www.thymeleaf.org" th:replace = "normal/base::Layout(~{::section})">
+<head>
+	<meta charset="UTF-8" />
+	<title>Document</title>
+</head>
+<body>
+	<section>
+	<div class="container">
+		<div class="card">
+			<div class="card-body my-5">
+				<div class="container text-center">
+				  
+				  
+				</div>
+				<h1 class="text-center mt-3 text-secondary font-italic font-weight-light">
+				Settings..
+				</h1>
+				<button th:onclick= "|deleteUser(${user.id})|" class = "btn btn-danger btn-block mt-3 text-uppercase">Delete your account</button>
+				
+				<form th:action="@{'/user/updateuser/'+ ${user.id}}" method = "Post">
+			      <button class = "btn btn-primary btn-block text-uppercase  mt-1">Update profile</button>
+			      </form>
+				
+			</div>
+		</div>
+	</div>
+	</section>
+</body>
+</html>

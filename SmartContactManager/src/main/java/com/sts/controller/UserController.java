@@ -31,6 +31,7 @@ import com.sts.helper.Message;
 import com.sts.repository.ContactRepository;
 import com.sts.repository.MyRepository;
 import com.sts.sevice.ContactService;
+import com.sts.sevice.MyService;
 
 import jakarta.servlet.http.HttpSession;
 
@@ -47,6 +48,9 @@ public class UserController {
 	
 	@Autowired
 	private ContactService cs;
+	
+	@Autowired
+	private MyService ms;
 	
 	@ModelAttribute
 	public void commonData(Model model , Principal principal) {
@@ -173,6 +177,52 @@ public class UserController {
 		model.addAttribute("user", user);
 		
 		return "normal/view-profile";
+	}
+	
+	@PostMapping("/updateuser/{Id}")
+	public String openUpdateUser(@PathVariable("Id") int id , Model model){
+		System.out.println("cs = "+  cs);
+		model.addAttribute("title", "Update User");
+		User user = this.ms.userById(id);
+		System.out.println("USER DATa = "+ user);
+		model.addAttribute("user", user);
+		return "normal/update_user";
+	}
+	
+	@PostMapping("/process-updateuser")
+public String processUpdateUser(@ModelAttribute User user ,  @RequestParam("profileImage") MultipartFile file, Principal principal, HttpSession session) {
+		
+		try {
+			ms.updateUserProfile(user, file, principal);
+			session.setAttribute("message", new Message("Your Profile is updated..." , "success"));
+		} catch (IOException e) {
+			e.printStackTrace();
+		}
+		
+		return "redirect:/user/viewprofile";
+	}
+	
+	@GetMapping("/setting/{Id}")
+	public String openSetting(@PathVariable("Id") int id , Model model) {
+		model.addAttribute("title", "Settings");
+		User user = this.ms.userById(id);
+		System.out.println("USER DATa = "+ user);
+		model.addAttribute("user", user);
+		return "/normal/setting.html";
+	}
+	
+	@GetMapping("/deleteuser/{Id}")
+	public String deleteUser(@PathVariable("Id") int id, Model model , HttpSession session,Principal principal) {
+		
+	try {
+		 ms.deleteUser(id, principal);
+		// session.setAttribute("message", new Message("account deleted succefully...", "success"));
+	}catch (Exception e){
+		e.printStackTrace();
+	}
+	   
+	  
+	  return "/login";
 	}
 }
 

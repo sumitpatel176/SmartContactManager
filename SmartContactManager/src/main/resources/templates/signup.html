@@ -17,8 +17,9 @@
 			<div th:if = "${session.message}"  th:classappend = "${session.message.type}"  class="alert" role="alert">
  						<p class = "text-center" th:text = "${session.message.content}"></p>
  						
- 						<!--<span th:text = "${#session.removeAttribute('message')}"></span> -->
- 						<!--<span th:with = "dummy=${#session.removeAttribute('message')}"></span> -->
+ 						
+ 						
+ 						<th:block th:text = "${@sessionHelper.removeMessageFromSession()}"></th:block>
 					</div>
 			
 			<div class = "container text-center">
@@ -42,26 +43,40 @@
   				  		 th:value = "${user.name}"
   				  		 >
   				  		 
-  				  		 <div class="invalid-feedback" th:each= "e: ${#fields.errors('name')}" th:text = "${e}">
+  				  		  <div class="invalid-feedback" th:each= "e: ${#fields.errors('name')}" th:text = "${e}">
        						
      					 </div>
+  				  		
   				   </div>
   				   
   				   <!-- email field -->
 				<div class="form-group">
    					 <label for="email_field">Your Email</label>
-  				  		<input type="email" class="form-control" name = "email"  id="email_field" aria-describedby="emailHelp"  placeholder = "Enter Email " required th:value = "${user.email}" >
+  				  		<input type="email" class="form-control" name = "email"  id="email_field" aria-describedby="emailHelp"  placeholder = "Enter Email " required th:value = "${user.email}" th:classappend= "${#fields.hasErrors('email') ? 'is-invalid': ''}" >
+  				  
+  				   <div class="invalid-feedback" th:each= "e: ${#fields.errors('email')}" th:text = "${e}">
+       						
+     					 </div>
   				   </div>
+  				   
   				   
   				   <!--password field-->
 				<div class="form-group">
    					 <label for="password_field">Your Password</label>
-  				  		<input type="password" class="form-control" name = "password"  id="password_field" aria-describedby="emailHelp"  placeholder = "Enter Password" required>
-  				   </div>
+  				  		<input type="password" class="form-control" name = "password"  id="password_field" aria-describedby="emailHelp"  placeholder = "Enter Password" th:classappend= "${#fields.hasErrors('password') ? 'is-invalid': ''}" required>
+  				  
+  				   <div class="invalid-feedback" th:each= "e: ${#fields.errors('password')}" th:text = "${e}">
+       						
+     					 </div>
+  				  </div>
 				  
 				  <!-- user about field -->
 				<div class="form-group">
-   					 <textarea th:value = "${user.about}" rows ="6" name = "about" placeholder = "Enter Something Yourself" class = "form-control"></textarea>
+   					 <textarea th:value = "${user.about}" rows ="6" name = "about" placeholder = "Enter Something Yourself" class = "form-control" th:classappend= "${#fields.hasErrors('about') ? 'is-invalid': ''}" ></textarea>
+  				  
+  				   <div class="invalid-feedback" th:each= "e: ${#fields.errors('about')}" th:text = "${e}">
+       						
+     					 </div>
   				   </div>
   				   
   				    <!-- Contact Image -->

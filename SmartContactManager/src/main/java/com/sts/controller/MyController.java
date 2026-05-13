@@ -55,13 +55,17 @@ public class MyController {
 	public String signupController(Model model , MultipartFile file,HttpSession session) {
 		model.addAttribute("title" , "Signup- Smart Contact Manger");
 		model.addAttribute("user" , new User());
-		session.removeAttribute("message");
+		//session.removeAttribute("message");
 		return "signup";
 	}
 	
 	// handler for registering user
 	@PostMapping("/do_register")
 	public String registerUser( @Validated @ModelAttribute("user") User user,BindingResult result1, @RequestParam("profileImage") MultipartFile file, @RequestParam(value= "agreement" , defaultValue = "false") boolean agreement , Model model , HttpSession session ) {
+		
+		
+		model.addAttribute("title", "Register-Smart Contact Manager");
+		
 		
 		System.out.println("validation"+result1.hasErrors());
 		if(result1.hasErrors()) {
@@ -102,7 +106,7 @@ public class MyController {
 			model.addAttribute("user", new User());
 			
 			session.setAttribute("message", new Message("Successfully Registered !! ","alert-success"));
-			return "signup";
+			return "redirect:/signup";
 			
 		}catch(Exception e) {
 			e.printStackTrace();

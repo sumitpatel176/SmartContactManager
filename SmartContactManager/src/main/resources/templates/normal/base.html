@@ -52,7 +52,7 @@
 	<a th:href="@{/user/viewcontacts/0}" class="item"><i class="fa-solid fa-id-card-clip"></i> View Contect</a>
 	<a  th:href = "@{/user/addcontact}" class="item"><i class="fa-solid fa-pencil"></i> Add Contect</a>
 	<a th:href="@{/user/viewprofile}" class="item"><i class="fa-solid fa-user"></i> Your Profile</a>
-	<a href="#" class="item"><i class="fa-solid fa-gear"></i> Settings</a>
+	<a th:href="@{'/user/setting/'+${user.getId()}}" class="item"><i class="fa-solid fa-gear"></i> Settings</a>
 	<a href="#" th:href = "@{/logout}"class="item"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</a>
 	<div class="divider"></div>
 	</div>

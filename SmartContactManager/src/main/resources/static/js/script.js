@@ -31,3 +31,22 @@ function deleteContact(id){
 	  }
 	});
 }
+
+function deleteUser(id){
+	
+	swal({
+	  title: "Are you sure?",
+	  text: "do you want to delete your account...",
+	  icon: "warning",
+	  buttons: true,
+	  dangerMode: true,
+	})
+	.then((willDelete) => {
+	  if (willDelete) {
+	    
+		window.location= "/user/deleteuser/" +id;
+	  } else {
+	    swal("Your account is safe!");
+	  }
+	});
+}
